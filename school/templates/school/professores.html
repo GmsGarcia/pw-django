@@ -1,0 +1,25 @@
+{% extends "school/base.html" %}
+    
+{% block content %}
+<h2>Professor</h2>
+
+<section>
+    {% for prof in professores %}
+    <article>
+        <header>
+            <h3>{{ prof.nome }}</h3>
+            <p>Email: {{ prof.email }}</p>
+        </header>
+
+        <section>
+            <h4>Cursos</h4>
+            <ul>
+                {% for curso in prof.cursos.all %}
+                    <li>{{ curso.nome }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
